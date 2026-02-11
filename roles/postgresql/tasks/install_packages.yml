@@ -1,0 +1,25 @@
+---
+- name: Install psycopg2 library
+  apt:
+    name: python3-psycopg2
+    state: present
+
+- name:  Add PostgreSQL apt-key
+  apt_key:
+    id: "{{ postgresql_apt_key_id }}"
+    url: "{{ postgresql_apt_key_url }}"
+    state: present
+
+- name: Add PostgreSQL repository
+  apt_repository:
+    repo: "{{ postgresql_apt_repository }}"
+    state: present
+
+- name: Install PostgreSQL dependencies
+  apt:
+    name:
+      - postgresql-{{ postgresql_version }}
+      - postgresql-contrib-{{ postgresql_version }}
+      - postgresql-client-{{ postgresql_version }}
+    update_cache: true
+    state: present

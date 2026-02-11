@@ -1,0 +1,19 @@
+---
+- name: Update apt packages
+  apt:
+    update_cache: yes
+
+- name: Install prerequisites
+  apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - software-properties-common
+      - python3
+      - python3-pip
+      - python3-setuptools
+      - openssl
+      - wget
+    update_cache: yes
+    state: latest

@@ -1,0 +1,4 @@
+ansible_become: yes
+env: "staging"
+
+gitlab_url: "https://gitlab.com" 

@@ -1,0 +1,4 @@
+---
+- import_tasks: install_packages.yml
+- import_tasks: setup_postgres.yml
+- import_tasks: setup_user_data.yml

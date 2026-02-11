@@ -1,0 +1,44 @@
+---
+- name: Install nginx
+  apt:
+    name: nginx
+    update_cache: true
+    state: present
+
+- name: Start nginx service
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Create site directory
+  file:
+    path: "/var/www/{{site_directory}}/build"
+    state: directory
+  when: site_directory is defined
+
+- name: Remove nginx config
+  file:
+    path: "/etc/nginx/sites-available/{{ nginx_conf_file }}"
+    state: absent
+
+- name: Push nginx config
+  template:
+    src: "{{ nginx_conf_template }}"
+    dest: "/etc/nginx/sites-available/{{ nginx_conf_file }}"
+  vars:
+    instances_number: "{{ instances }}"
+
+- name: Create symlink
+  file:
+    src: "/etc/nginx/sites-available/{{ nginx_conf_file }}"
+    dest: "/etc/nginx/sites-enabled/{{ nginx_conf_file }}"
+    state: link
+
+# - name: Create HTTPS certificates
+#   import_tasks: https.yml
+
+- name: Restart nginx
+  service:
+    name: nginx
+    state: restarted

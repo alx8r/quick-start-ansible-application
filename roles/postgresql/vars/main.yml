@@ -1,0 +1,17 @@
+---
+# General
+postgresql_version: 16
+postgresql_apt_key_id: "ACCC4CF8"
+postgresql_apt_key_url: "https://www.postgresql.org/media/keys/ACCC4CF8.asc"
+postgresql_apt_repository: "deb http://apt.postgresql.org/pub/repos/apt/ {{ ansible_distribution_release }}-pgdg main {{ postgresql_version }}"
+
+# DB credentials
+db_user: postgress
+db_password: mysupersecretpassword
+db_name: postgress
+
+# Allow external access to your DB server.
+pg_listen_addresses: "'*'"
+
+# Configs
+pg_max_connections: 100

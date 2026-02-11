@@ -1,0 +1,34 @@
+.venv/
+
+# OS auto-generated files
+.DS_Store
+._*
+
+# Vim
+*~
+*.swp
+*.swo
+
+# Project specific
+.env
+
+# Temp saved files
+tmp/
+
+# Logs
+logs
+*.log
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode
+
+# Secure files
+ansible_ssh_private_key_file
+backend_ansible_ssh_private_key_file

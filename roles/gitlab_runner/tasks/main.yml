@@ -1,0 +1,20 @@
+---
+- name: Deploy Gitlab Runner
+  community.docker.docker_container:
+    name: "gitlab-runner-bench-{{ env }}"
+    image: "gitlab/gitlab-runner:latest"
+    restart_policy: always
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/root/gitlab-runner:/etc/gitlab-runner"
+
+- name: Register Gitlab Runner
+  community.docker.docker_container_exec:
+    container: "gitlab-runner-bench-{{ env }}"
+    command: |
+      gitlab-runner register -n --url {{ gitlab_url }} \
+        --token {{ gitlab_runner_token }} \
+        --executor docker \
+        --docker-image "docker:stable" \
+        --docker-privileged \
+        --docker-volumes "/var/run/docker.sock:/var/run/docker.sock"

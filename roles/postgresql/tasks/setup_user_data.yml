@@ -1,0 +1,14 @@
+---
+- name: Create PostgreSQL DB
+  become_user: postgres
+  postgresql_db:
+    name: "{{ db_name }}"
+
+- name: Create PostgreSQL user
+  become_user: postgres
+  postgresql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    role_attr_flags: NOSUPERUSER,CREATEDB
+    priv: ALL
+    db: "{{ db_name }}"

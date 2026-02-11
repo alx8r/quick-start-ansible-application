@@ -1,0 +1,23 @@
+---
+- name: Setup Backend Environment
+  hosts: backend
+  tasks:
+    - include_role:
+        name: prepare_server
+      tags: [prepare_server]
+
+    - include_role:
+        name: docker
+      tags: [docker]
+
+    - include_role:
+        name: gitlab_runner
+      tags: [gitlab_runner]
+
+    - include_role:
+        name: nginx
+      tags: [nginx]
+
+    - include_role:
+        name: postgresql
+      tags: [postgresql]

@@ -1,0 +1,5 @@
+domain: "domain.com"
+
+nginx_conf_template: "backend.j2"
+
+gitlab_runner_token: "glrt-"
